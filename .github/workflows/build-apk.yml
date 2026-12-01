@@ -50,6 +50,7 @@ jobs:
           unzip -o -q LIGHTPIA_v9_6_68_return_history_patch.zip -d /tmp/lightpia
           unzip -o -q LIGHTPIA_v9_6_69_reservation_items_patch.zip -d /tmp/lightpia
           unzip -o -q LIGHTPIA_v9_6_70_bulk_return_quantities_patch.zip -d /tmp/lightpia
+          unzip -o -q LIGHTPIA_v9_6_71_loan_history_push_patch.zip -d /tmp/lightpia
           mkdir -p ./www
           cp -r /tmp/lightpia/lightpia_updated/www/. ./www/
           cp /tmp/lightpia/lightpia_updated/package.json ./package.json
@@ -387,7 +388,7 @@ jobs:
 
           apk = Path('android/app/build/outputs/apk/debug/app-debug.apk')
           with ZipFile(apk) as z:
-              for name in ('app.js', 'index.html', 'sw.js', 'maintenance-model.js', 'bulk-loan-model.js', 'equipment-search.js', 'android-back.js', 'equipment-photos.js', 'equipment-units.js', 'availability-model.js', 'reservation-fulfillment.js', 'photo-backup.js', 'reservation-parties.js', 'crew-board.js', 'crew-model.js', 'signup-model.js', 'search-input.js', 'loan-groups.js'):
+              for name in ('app.js', 'index.html', 'sw.js', 'maintenance-model.js', 'bulk-loan-model.js', 'equipment-search.js', 'android-back.js', 'equipment-photos.js', 'equipment-units.js', 'availability-model.js', 'reservation-fulfillment.js', 'photo-backup.js', 'reservation-parties.js', 'crew-board.js', 'crew-model.js', 'signup-model.js', 'search-input.js', 'loan-groups.js', 'notifications.js'):
                   assert z.read('assets/public/' + name) == Path('www', name).read_bytes(), name + ' does not match source'
               assert any(p.get('classpath') == 'com.capacitorjs.plugins.app.AppPlugin' for p in json.loads(z.read('assets/capacitor.plugins.json'))), 'Native App back button plugin missing'
           print('APK contains the validated source.')

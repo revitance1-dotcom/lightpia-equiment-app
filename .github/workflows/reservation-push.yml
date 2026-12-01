@@ -30,6 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           unzip -q LIGHTPIA_v9_6_62_notification_center.zip -d /tmp/lightpia-service
+          unzip -o -q LIGHTPIA_v9_6_71_loan_history_push_patch.zip "lightpia_updated/push_sender/notification-events.mjs" "lightpia_updated/push_sender/send-notifications.mjs" -d /tmp/lightpia-service
           mkdir -p push_sender
           cp -r /tmp/lightpia-service/lightpia_updated/push_sender/. push_sender/
       - name: Install sender dependencies

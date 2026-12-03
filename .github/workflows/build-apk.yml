@@ -53,6 +53,7 @@ jobs:
           unzip -o -q LIGHTPIA_v9_6_71_loan_history_push_patch.zip -d /tmp/lightpia
           unzip -o -q LIGHTPIA_v9_6_72_return_history_patch.zip -d /tmp/lightpia
           unzip -o -q LIGHTPIA_v9_6_73_compact_history_patch.zip -d /tmp/lightpia
+          unzip -o -q LIGHTPIA_v9_6_74_inventory_refresh_patch.zip -d /tmp/lightpia
           mkdir -p ./www
           cp -r /tmp/lightpia/lightpia_updated/www/. ./www/
           cp /tmp/lightpia/lightpia_updated/package.json ./package.json
